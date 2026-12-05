@@ -1,10 +1,14 @@
+/* Carrega o Tailwind CSS. É isso que habilita as classes como "p-6" e "flex". */
 @import "tailwindcss";
 
+/* Variáveis de cor (tema claro, o padrão): fundo branco e texto quase preto. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* "@theme inline" conecta as variáveis acima ao Tailwind, criando classes
+   como "bg-background" e "text-foreground", e define as fontes padrão. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,6 +16,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Se o computador do usuário estiver no modo escuro, troca as cores. */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,6 +24,9 @@
   }
 }
 
+/* Estilo aplicado a toda a página. Atenção: o font-family abaixo (Arial)
+   sobrescreve a fonte Geist configurada no layout. Se quiser usar a Geist,
+   troque por: font-family: var(--font-sans); */
 body {
   background: var(--background);
   color: var(--foreground);
